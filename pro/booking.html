@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#140f0c">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Онлайн-запись • DAR.SPA, Якутск · Демо</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="booking.css">
+  <script defer src="services.js"></script>
+  <script defer src="store.js"></script>
+  <script defer src="booking.js"></script>
+<meta name="description" content="Демонстрационная версия сайта DAR.SPA. Вариант «Премиум».">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Онлайн-запись • DAR.SPA, Якутск · Демо">
+<meta property="og:description" content="Демонстрационная версия сайта DAR.SPA. Вариант «Премиум».">
+<meta property="og:image" content="https://oleeoleee.github.io/dar-spa/pro.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://oleeoleee.github.io/dar-spa/pro/booking.html">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="booking-page">
+  <header class="book-head">
+    <div class="book-wrap">
+      <a href="index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>На сайт</a>
+      <a class="brand" aria-label="DAR.SPA, главная" href="index.html"><svg viewBox="0 0 58 39" class="lotus" stroke="currentColor" fill="none" stroke-width="1.5" aria-hidden="true"><path d="M29 36C16 26 21 10 29 2c8 8 13 24 0 34ZM29 36C15 36 4 29 2 13c14 0 25 10 27 23Zm0 0c14 0 25-7 27-23-14 0-25 10-27 23Z"/></svg><span>DAR.SPA</span></a>
+      <a href="admin.html" target="_blank" rel="noopener" aria-label="Открыть панель администратора в новой вкладке"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 5 3 3 6-5"/></svg><span>Администратор</span><span class="book-small">Панель</span></a>
+    </div>
+  </header>
+  <main class="book-wrap">
+    <noscript>Для выбора времени включите JavaScript в браузере.</noscript>
+    <p id="unavailable" role="alert" hidden>Не удалось открыть расписание. Проверьте, разрешено ли браузеру сохранять данные, и обновите страницу.</p>
+    <form id="reserve" autocomplete="off" novalidate hidden>
+      <div class="book-choices">
+        <h1>Онлайн-<em>запись</em></h1>
+        <p class="book-demo">Демо · Используйте кнопку «Заполнить пример». Заявка останется в этом браузере.</p>
+        <section>
+          <div class="book-row">
+            <h2><label for="service">Услуга</label></h2>
+            <div id="durations" role="group" aria-label="Продолжительность"></div>
+          </div>
+          <span class="select"><select id="service"></select><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></span>
+        </section>
+        <section>
+          <h2 id="masters-title">Мастер</h2>
+          <div id="masters" role="group" aria-labelledby="masters-title"></div>
+          <p id="team-hint" class="fine" hidden>Для группы нужны два мастера. Второго подберём по расписанию.</p>
+        </section>
+        <section>
+          <div class="book-row">
+            <h2 id="calendar-title">Дата</h2>
+            <div class="book-nav">
+              <button type="button" id="prev" aria-label="Предыдущие даты"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
+              <button type="button" id="next" aria-label="Следующие даты"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <div id="dates" role="group" aria-labelledby="calendar-title"></div>
+        </section>
+        <section id="schedule">
+          <div class="book-row">
+            <h2 id="time-title">Время</h2>
+            <span class="fine">Якутск · UTC+9</span>
+          </div>
+          <div id="periods" role="group" aria-label="Часть дня"></div>
+          <div id="slots" role="group" aria-labelledby="time-title"></div>
+          <div id="empty-day" hidden>
+            <p class="fine">На этот день свободного времени нет.</p>
+            <button type="button" id="nearest"></button>
+          </div>
+          <p id="schedule-info" role="status" hidden></p>
+        </section>
+      </div>
+      <div class="book-ticket">
+        <div class="book-photo"><img id="photo" alt=""><h2 id="service-name"></h2></div>
+        <div class="book-body">
+          <div class="book-cost"><span id="spec"></span><strong id="price"></strong></div>
+          <div class="book-item"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span id="when"></span></div>
+          <div class="book-item"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span id="who"></span></div>
+          <div class="book-row">
+            <h2>Контакты</h2>
+            <button type="button" id="example">Заполнить пример</button>
+          </div>
+          <p class="fine" id="privacy">Для демо используйте вымышленные данные. Салон их не получит.</p>
+          <label class="book-field">Имя<input id="name" required minlength="2" maxlength="60" placeholder="Как к вам обращаться?" aria-describedby="privacy"></label>
+          <label class="book-field">Телефон<input id="phone" type="tel" required maxlength="25" placeholder="+7 (000) 000-00-00" aria-describedby="privacy"></label>
+          <label class="book-field">Пожелания <span class="fine"> · необязательно</span><textarea rows="2" id="note" maxlength="300" placeholder="Например, тихая музыка"></textarea></label>
+          <p id="issue" role="alert" hidden></p>
+          <button class="btn" type="submit" id="submit">Оставить заявку<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+        </div>
+      </div>
+    </form>
+    <section id="result" class="book-ticket" aria-live="polite" hidden>
+      <div class="book-photo"><img id="visit-photo" alt=""><h1 id="status" tabindex="-1">Ваша заявка</h1></div>
+      <div class="book-body">
+        <p id="status-text"></p>
+        <dl id="details"></dl>
+        <a class="btn" target="_blank" rel="noopener" id="visit-admin" href="admin.html">Открыть в панели администратора<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <p class="fine">Демо · Данные доступны только в этом браузере. В салон ничего не отправлено.</p>
+        <a id="new-booking" href="booking.html">Новая запись</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
